@@ -1710,9 +1710,10 @@ babel=true,					% Typesetting according to selected language (default: false)
 			\def\newline{\ }
 			\renewcommand{\@author@format}[7]{#3 #4}
 
-			\edef\pdftitle{\@title}
-			\edef\pdfauthor{\@author}
-			\edef\pdfsubtitle{\@subtitle}
+			% Use hyperref's PDF-string conversion so formatting commands (e.g., \textit) in title/author don't break the PDF metadata setup.
+			\pdfstringdef\pdftitle{\@title}
+			\pdfstringdef\pdfauthor{\@author}
+			\pdfstringdef\pdfsubtitle{\@subtitle}
 			
 			\hypersetup%
 			{
